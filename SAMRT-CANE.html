@@ -1,0 +1,466 @@
+<!doctype html><html lang="th" class="dark"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>SAMRT CANE • ดวงตาจากคลื่นเสียง • iTag | ไม้เท้าอัจฉริยะ</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script><style>*{box-sizing:border-box}body{margin:0;background:#f5f7fc;color:#182349;font:15px/1.55 "Leelawadee UI",Tahoma,sans-serif;font-variant-numeric:tabular-nums}header{background:white;border-bottom:1px solid #e4e8f3}nav,main{margin:auto;width:min(1152px,93%)}nav,.brand,.row,.line,button,h2,.metric,.links,.stats{display:flex;align-items:center;gap:10px}nav,.row{justify-content:space-between}nav{height:72px}.brand{font:bold 25px Arial;letter-spacing:-1px}.brand span,i{color:#5247d7}.logo,i{display:inline-grid;place-items:center}.logo{background:linear-gradient(135deg,#7879ff,#4536c5);width:40px;height:40px;border-radius:13px;box-shadow:0 5px 12px #534ec132}.links{gap:26px}.links a{color:#505d79;font-weight:bold;text-decoration:none;display:flex;align-items:center;gap:7px}.links a:hover{text-decoration:underline}.clock{border-left:1px solid #dde2ee;padding-left:24px}svg{display:block}h1,h2,p{margin:0}h1{font-size:23px}h2{font-size:18px}.mut,small{font-size:14px;color:#62708b}button,select{border:1px solid #dce1ed;border-radius:12px;background:white;color:#334368;line-height:1.45;font-family:inherit;font-size:14px;font-weight:bold;padding:10px 15px;cursor:pointer;transition:background .2s,transform .2s}button:hover,select:hover{background:#eff0ff}button:active{transform:scale(.97)}:focus-visible{outline:3px solid #e39827;outline-offset:3px}section,dialog{border-radius:22px;border:1px solid #e2e7f1;background:white;overflow:hidden;box-shadow:0 5px 20px #25377406;min-width:0}
+#tagPanel{position:relative;isolation:isolate;background:radial-gradient(ellipse 50% 150% at 78% 45%,#746eff,#4436bc 55%,transparent 100%),linear-gradient(115deg,#161d50,#362e9e);color:white;padding:29px 36px;margin:25px 0 28px;border:0;box-shadow:0 10px 26px #382da020}.tagart{position:absolute;height:100%;width:53%;top:0;right:0;z-index:-1}.tagcopy{max-width:56%}.eyebrow{display:flex;align-items:center;gap:7px;font:600 14px Arial;letter-spacing:.5px;color:#d8ddff}.eyebrow i{color:#b5f6ff}#tagState{font-size:clamp(25px,3vw,34px);display:block;margin:9px 0 1px}#note{color:#e1e4ff;overflow-wrap:anywhere}#connect{background:white;color:#352f9b;border:0;margin:18px 0 14px;padding:12px 20px;font-size:15px}#connect:hover{background:#e4faff}#connect:disabled{opacity:.74;cursor:default}#last{font-size:13px;color:#e4e8ff}#tagState:before,.status:before{content:"";display:inline-block;width:9px;height:9px;background:#ffd186;border-radius:100%;margin-right:10px;vertical-align:middle;box-shadow:0 0 0 5px #ffffff17}#tagPanel.online #tagState:before{background:#59ffca}.intro{margin:0 0 16px}.intro p{margin-top:2px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.head{padding:20px 22px}h2 i,.event i,.chip{background:#eeedff;border-radius:12px;width:38px;height:38px;flex-shrink:0}.heart i{background:#ffedf3;color:#e9376b}.radar{height:268px;position:relative;background:radial-gradient(circle,#e9eaff,transparent 63%)}.radar svg{width:100%;height:100%}.reading{position:absolute;text-align:center;white-space:nowrap;color:#586489;line-height:1.3;font-size:14px}.reading strong{display:block;color:#413cbb;font-size:23px}.warn strong,.warn{color:#ae5400}.reading em{font-style:normal;font-size:12px;border-radius:8px;background:#ffedd4;padding:3px 6px}.water{margin:14px 20px 20px;background:#eef7ff;color:#195d99;padding:13px 17px;border-radius:14px}.water i{color:inherit}.wet{color:#9a470b;background:#fff2da}.metric{margin:0 24px;align-items:baseline}.metric b{font:700 46px Arial;letter-spacing:-2px}.chart{width:100%;height:169px;padding:0 21px;margin-top:6px}.labels{display:flex;justify-content:space-between;padding:0 20px 0 49px;color:#67718e;font-size:12px}.stats{margin:17px 22px 19px;justify-content:space-around;background:#fff4f7;padding:12px 0;border-radius:14px;font-size:14px;color:#7c3953}.stats b{font:700 18px Arial;color:#bc285c;margin-left:6px}.board,.event{padding:17px 0;border-top:1px solid #edf0f6;margin:0 22px}.board b{font:700 17px Arial}.status{color:#087757;background:#e4f8f0;padding:5px 10px;border-radius:18px;font-size:13px;font-weight:bold;white-space:nowrap}.status:before{width:7px;height:7px;background:currentColor;margin-right:6px;box-shadow:none}.status.warn{background:#ffefd9;color:#9b4400}.text{color:#5144cd;border:0;padding:6px}.event{padding:10px 0;font-size:14px}.event time{font:13px Arial;color:#62708b}.event i{width:32px;height:32px;background:#fff1de;color:#b85a00}.history{padding-bottom:10px}dialog{color:inherit;padding:0;width:min(93vw,590px)}dialog::backdrop{background:#11163d80;backdrop-filter:blur(4px)}#past{max-height:55vh;overflow:auto}footer{padding:24px 0 33px;color:#61708b;text-align:center;font-size:13px}
+@media(max-width:900px){.grid{grid-template-columns:1fr;gap:16px}.clock{display:none}.tagcopy{max-width:63%}.tagart{right:-6%}.head{padding:16px 18px}main{max-width:710px}.radar{max-width:530px;margin:auto}}
+@media(max-width:600px){nav{height:62px}.brand{font-size:21px}.logo{width:35px;height:35px}.links{font-size:13px}#tagPanel{padding:20px;margin:15px 0 20px}.tagcopy{max-width:none}.tagart{width:45%;height:154px;right:-6%;top:0}.eyebrow{font-size:12px}#tagState{font-size:21px}#note{font-size:13px;max-width:70%;min-height:42px}#connect{margin:14px 0 11px;justify-content:center;width:100%}#last{font-size:12px}h1{font-size:19px}h2{font-size:16px;gap:7px}.intro{margin-bottom:12px}.mut,small{font-size:13px}.intro button,select{padding:8px;font-size:13px;white-space:nowrap}.radar{height:248px}.reading{font-size:13px}.reading strong{font-size:20px}.reading em{display:block}.reading:nth-of-type(2){left:11%!important}.reading:nth-of-type(3){left:89%!important}.board,.event{margin:0 14px}.stats{font-size:12px;margin:14px}.stats b{font-size:16px;margin-left:3px}.chart{height:138px;padding:0 12px}.labels{padding:0 12px 0 32px}.head{padding:14px}.chip,h2 i{width:32px;height:32px}.water{margin:10px 14px 14px}.board small{font-size:12px}.event time{font-size:12px}.status{font-size:12px;padding:5px 7px}.event{font-size:13px}}
+@media(max-width:370px){.chip,.heart i,#pause svg{display:none}.intro h1{font-size:17px}.tagart{top:-13px}.reading strong{font-size:17px}.reading{font-size:12px}.radar{height:221px}.links a{font-size:12px}#tagState{font-size:18px}}html{scroll-behavior:smooth;--line:#dde3ef;--sub:#5a6382;--surface:#fff;--ink:#151d3d;--accent:#5141d5;--soft:#f0eeff;--rose:#d52258;--pink:#fff0f6;--cyan:#076786;--blue:#e5f8ff;--glow:#e7e3ff;--orange:#9d4b04;--amber:#fff1db;--bg:#f4f6fd}
+html.dark{color-scheme:dark;--line:#2c3353;--sub:#afb8d6;--surface:#151b34;--ink:#f6f6ff;--accent:#b5abff;--soft:#2b2853;--pink:#381f3b;--rose:#ff85ab;--cyan:#7fe7ff;--blue:#123249;--glow:#29265c;--orange:#ffc568;--amber:#412d24;--bg:#0a0e21}
+body{color:var(--ink);background:radial-gradient(ellipse 80% 640px at 38% 0,var(--glow),transparent),var(--bg);min-height:100vh}
+header{background:color-mix(in srgb,var(--surface) 85%,transparent);backdrop-filter:blur(16px);border-color:var(--line)}
+section,dialog,button,select{background:var(--surface);border-color:var(--line);color:var(--ink)}
+section{box-shadow:0 10px 30px #06082609}button:hover,select:hover{background:var(--soft)}button{min-height:40px}.brand span,.text,i,.reading strong{color:var(--accent)}.chip,h2 i{background:var(--soft)}.clock,.board,.event{border-color:var(--line)}.links a,.mut,small,.reading,.labels,.event time,footer{color:var(--sub)}.water{background:var(--blue);color:var(--cyan)}.wet,.event i,.reading em,.status.warn{background:var(--amber);color:var(--orange)}.warn strong{color:var(--orange)}.heart i,.stats{background:var(--pink);color:var(--rose)}.stats b{color:var(--rose)}.dark .status:not(.warn){background:#103a39;color:#7eedce}
+.links{gap:14px}.links button{width:41px;padding:0;justify-content:center}.links a{margin-right:6px}.clock{margin-right:6px;padding-left:19px}.brand{letter-spacing:-1.25px;font-size:26px}.logo{box-shadow:0 0 18px #7666ff44}.links button svg{width:19px}
+#tagPanel{background:radial-gradient(ellipse 35% 140% at 78% 40%,#634bee 0,#4433be99 50%,transparent 100%),linear-gradient(115deg,#161749 5%,#272188 65%,#242284);border:1px solid #908bfa54;border-radius:26px;padding:32px 38px;box-shadow:0 12px 34px #150d6021}
+.waves{position:absolute;right:0;top:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+.tagart{width:54%;overflow:visible;cursor:grab;touch-action:pan-y;z-index:0}.tagart:active{cursor:grabbing}.tagcopy{position:relative;pointer-events:none}.tagcopy button{pointer-events:auto}.eyebrow{color:#bceaff;letter-spacing:1.1px}.eyebrow i{border-radius:10px;padding:5px;background:#8bb5ff24}#tagState{font-size:clamp(27px,3.25vw,39px);margin-top:7px;letter-spacing:-.5px}#tagState:before{margin-right:16px;width:11px;height:11px}.tagcopy #connect{color:#141749;background:linear-gradient(115deg,#fff,#d8faff);box-shadow:0 4px 23px #9eeeff33;gap:12px;transition:.23s}#connect:enabled:hover{transform:translateY(-2px);box-shadow:0 5px 25px #8df5ff66}#connect:enabled:after{content:"→";font:22px/1 Arial}#connect:disabled{display:none}#note{max-width:510px}#last{margin-top:12px}#connect:enabled+#last{margin-top:0}
+#floatUnit{animation:float 5s ease-in-out infinite}#turn{transform:rotate(var(--turn,23deg));transition:transform .28s ease-out}.orbit{animation:orbit 42s linear infinite}.stars{animation:shine 4s ease-in-out infinite alternate}.online .orbit{animation-duration:15s}.online #led{filter:drop-shadow(0 0 5px #4effe9)}
+@keyframes float{50%{transform:translateY(-6px)}}@keyframes orbit{to{transform:rotate(360deg)}}@keyframes shine{to{opacity:.38}}@keyframes beat{0%,45%,100%{transform:scale(1)}14%,29%{transform:scale(1.18)}21%{transform:scale(1.04)}}
+.intro{gap:14px}.tools{display:flex;align-items:center;gap:10px}.tools select{max-width:100%}#pause{background:#6251e8;border-color:#8e84ff;color:white;justify-content:center}#pause:hover{background:#5140d6}#pause svg{width:16px}.intro h1{display:flex;align-items:center;gap:10px;font-size:23px}.intro h1:before{content:"";width:5px;height:23px;border-radius:4px;background:linear-gradient(#907eff,#4ed9f3)}.intro p{padding-left:15px}
+.radar{background:radial-gradient(circle,var(--glow),transparent 63%)}.radar>svg{position:relative;z-index:1}.reading{z-index:2}.radar:before,.radar:after{content:"";position:absolute;inset:0;margin:auto;width:183px;height:183px;border-radius:50%;pointer-events:none}.radar:before{background:conic-gradient(transparent 74%,#9986ff08 81%,#957aff4d 99%,#9b8cff99 100%);animation:orbit 5s linear infinite}.radar:after{border:1px solid #918eff45;width:124px;height:124px}
+.reading strong{font-family:Arial,sans-serif;font-size:25px}.reading em{font-family:Tahoma,sans-serif}.water{position:relative;overflow:hidden}.water:after{content:"";position:absolute;background:linear-gradient(110deg,transparent,#64ccf332,transparent);transform:skewX(-25deg);width:35%;height:100%;left:34%}.heart svg{fill:currentColor;animation:beat var(--rate,.8s) infinite}.metric{gap:8px}.metric b{font-size:50px;letter-spacing:-2.5px}.chart{padding:0;height:100%;margin:0}.plot{position:relative;margin:4px 23px 0;height:164px}.plot input{margin:0;position:absolute;left:6.43%;top:0;width:93.5%;height:100%;opacity:0;cursor:crosshair;touch-action:pan-y}.plot:focus-within{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}.plot text{fill:var(--sub)}.plot path[stroke]{stroke:var(--line)}.plot polyline{filter:drop-shadow(0 3px 4px #f2447033)}#tip{position:absolute;top:-28px;transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:6px 10px;border-radius:10px;white-space:nowrap;font:bold 12px Arial;pointer-events:none}#guide{position:absolute;top:6%;height:86%;border-left:1px dashed var(--rose);pointer-events:none}#guide b{position:absolute;left:-5px;width:9px;height:9px;border-radius:100%;background:#ff5087;box-shadow:0 0 0 4px #f45d983e;transform:translateY(-50%)}
+#history{scroll-margin-top:20px}.event .line{gap:12px}.event[data-kind="2"] i{background:var(--blue);color:var(--cyan)}.event[data-kind="3"] i{background:var(--soft);color:var(--accent)}.event:hover{background:var(--soft)}.stats{justify-content:space-evenly}.stats span{flex:1;text-align:center}.stats span+span{border-left:1px solid #fa79973a}
+dialog::backdrop{background:#060b27b8;backdrop-filter:blur(7px)}dialog[open]{animation:enter .25s ease-out}@keyframes enter{from{opacity:0;transform:translateY(12px)}}.freeze .radar:before,.freeze .heart svg,.still *,.still :before,.still :after{animation-play-state:paused!important}.still *{transition:none!important}.still{scroll-behavior:auto}
+@media(max-width:900px){.tagart{width:49%;right:-2%}#tagPanel{padding:25px}.tagcopy{max-width:57%}.intro h1{font-size:20px}.tools select,.tools button{padding:9px}.links{gap:8px}.grid{gap:17px}}
+@media(max-width:600px){#tagPanel{padding:19px 17px;border-radius:21px}.tagcopy{max-width:none}.tagart{width:44%;height:156px;right:-4%;top:0;overflow:hidden}#tagState{font-size:clamp(17px,5vw,23px)}#tagState:before{width:7px;height:7px;margin-right:9px}#note{max-width:65%;font-size:13px}#last{font-size:12px}.eyebrow{font-size:11px}.eyebrow i{padding:3px}.intro{align-items:stretch;flex-direction:column;gap:10px}.intro>div:first-child{display:flex;align-items:center;justify-content:space-between}.intro h1{font-size:18px;gap:7px}.intro p{padding:0;font-size:12px}.intro .name{display:none}.tools{display:grid;grid-template-columns:1fr auto;gap:8px}.tools select{min-width:0;width:100%}.tools button{padding:9px 14px}.links a{font-size:0;gap:0;margin:0}.links button,.links a{width:37px;height:37px;min-height:37px;justify-content:center}.brand{font-size:21px}.radar:before{width:161px;height:161px}.reading strong{font-size:20px}.plot{height:142px;margin:10px 14px 0}.metric b{font-size:43px}.plot text{font-size:17px}.labels{font-size:11px}.stats{margin:16px 12px}.stats span{display:grid}.stats b{margin:0}.water{margin-top:17px}footer{font-size:12px}.head h2{font-size:16px}}
+@media(max-width:370px){.intro h1{font-size:15px}.intro p{font-size:11px}.reading strong{font-size:17px}.tagart{top:-8px}.radar:before{width:143px;height:143px}.brand{font-size:19px}.links{gap:4px}}.tagart{overflow:hidden}.radar .reading{pointer-events:none}.dark #tagPanel{box-shadow:0 18px 52px #10063740}#guide[hidden],#tip[hidden]{display:none}@media(min-width:601px) and (max-width:750px){.tools select{max-width:155px}}@media(max-width:600px){#tagPanel{padding-bottom:18px}#connect:disabled+#last{max-width:68%}}/* Aurora light */
+@property --beam-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
+body{isolation:isolate}
+#auroraSky{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden;background:linear-gradient(150deg,#b7cdff38,transparent 42%,#cdaffd29)}
+.dark #auroraSky{background:linear-gradient(140deg,#070d22,#111237 50%,#090d20)}
+#auroraSky:before,#auroraSky:after{content:"";position:absolute;inset:-19%;opacity:.19;background:radial-gradient(ellipse 35% 45% at 23% 30%,#7854ff,transparent 93%),radial-gradient(ellipse 27% 39% at 78% 72%,#00bada,transparent 96%);animation:driftA 19s ease-in-out infinite alternate}
+#auroraSky:after{background:radial-gradient(ellipse 32% 39% at 88% 24%,#06b7f4,transparent 92%),radial-gradient(ellipse 27% 35% at 12% 81%,#be43ff,transparent 95%);animation:driftB 24s ease-in-out -9s infinite alternate}
+.dark #auroraSky:before{opacity:.48}.dark #auroraSky:after{opacity:.37}
+@keyframes driftA{0%{transform:translate(-8%,6%) rotate(-9deg)}50%{transform:translate(5%,-8%) rotate(7deg)}100%{transform:translate(11%,9%) rotate(17deg)}}
+@keyframes driftB{from{transform:translate(6%,-9%) scale(1.1)}to{transform:translate(-12%,13%) scale(.96) rotate(-19deg)}}
+#auroraSky svg{position:absolute;width:125%;left:-12%;height:108%;top:-4%;opacity:.38;animation:skyRibbon 17s ease-in-out -5s alternate infinite}
+.dark #auroraSky svg{opacity:.67}
+@keyframes skyRibbon{from{transform:translate3d(-5%,5%,0) skewY(-5deg)}to{transform:translate3d(7%,-8%,0) skewY(8deg)}}
+.waves{width:116%;right:-8%;animation:flowHero 11s ease-in-out infinite alternate}
+@keyframes flowHero{from{transform:translateX(-5%) scaleY(.93)}to{transform:translateX(5%) scaleY(1.16)}}
+section,#tagPanel{position:relative;--beam:#7852ff;--tail:#0daac7;--tint:117 84 255;--shift:-2s;--edge:1.5px;--power:.14}
+.dark section,.dark #tagPanel{--beam:#ae8aff;--tail:#51edff;--power:.27}
+.grid section:nth-child(2){--beam:#ff4a91;--tail:#ac77ff;--tint:242 75 153;--shift:-6s}
+.grid section:nth-child(3){--beam:#12cccf;--tail:#5882ff;--tint:42 182 241;--shift:-8s}
+.grid section:nth-child(4){--beam:#aa68ff;--tail:#ff88bc;--shift:-4s}
+#tagPanel,.dark #tagPanel{--beam:#4af8ff;--tail:#fcaeff;--edge:2px;--shift:-1s}
+section,#tagPanel,.dark #tagPanel{box-shadow:0 0 0 1px rgb(var(--tint)/.22),0 0 21px rgb(var(--tint)/var(--power)),0 14px 35px #09082813;transition:box-shadow .35s}
+section:is(:hover,:focus-within),#tagPanel:is(:hover,:focus-within),.dark #tagPanel:is(:hover,:focus-within){box-shadow:0 0 0 1px rgb(var(--tint)/.45),0 0 30px rgb(var(--tint)/.39),0 14px 35px #09082821}
+@supports (mask-composite:exclude) or (-webkit-mask-composite:xor){
+section:after{content:"";inset:0;position:absolute;z-index:4;border-radius:inherit;pointer-events:none;padding:var(--edge);background:conic-gradient(from var(--beam-angle),transparent 0deg,var(--beam) 49deg,#fff 55deg,var(--tail) 62deg,transparent 100deg,transparent 175deg,var(--tail) 224deg,#fff 231deg,var(--beam) 239deg,transparent 291deg);-webkit-mask:linear-gradient(white 0 0) content-box,linear-gradient(white 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:beamSpin 12s linear var(--shift) infinite}
+}
+@keyframes beamSpin{to{--beam-angle:360deg}}
+@media(max-width:600px){section:after{animation-duration:16s}#auroraSky:before,#auroraSky:after{inset:-12%}.grid{gap:21px}}
+.still #auroraSky *,.still #auroraSky:before,.still #auroraSky:after,.still section:after,.still .waves{animation-play-state:paused!important}body:has(#opening[open]){overflow:hidden}
+#opening{margin:0;inset:0;max-width:none;max-height:none;width:100%;height:100%;padding:0;border:none;border-radius:0;background:radial-gradient(ellipse 52% 53% at 50% 40%,#193573 0%,#101843 46%,transparent 100%),linear-gradient(135deg,#05081c,#100c29 63%,#050c20);color:#fff;overflow:auto}
+#opening::backdrop{background:#06091e;backdrop-filter:none}
+#opening[open]{animation:openExit .42s 4.5s both}
+.stage{min-height:100%;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:76px 0 48px;overflow:hidden}
+.stage:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#ccecff75 1px,transparent 1.4px),radial-gradient(#a88eff66 1px,transparent 1.2px);background-size:103px 89px,163px 149px;background-position:0 0,20px 45px;mask-image:linear-gradient(90deg,black,transparent 38%,transparent 62%,black);animation:stardrift 5s linear both}
+.openingBar{position:absolute;top:clamp(14px,4vh,44px);width:90%;display:flex;align-items:center;justify-content:space-between;z-index:3}
+.word{font:bold 24px Arial;letter-spacing:-1px}.word span{color:#9c92ff}
+#skipIntro{background:#ffffff0d;color:white;border:1px solid #a8baf45c;border-radius:100px;padding:9px 18px}
+#skipIntro:hover{background:#ffffff26}#skipIntro:focus-visible{outline:2px solid #7ef9ff}
+.openingArt{position:relative;width:min(97vw,98vh,890px);filter:drop-shadow(0 14px 38px #07072966)}
+.openingArt svg{width:100%;overflow:visible}.openCaption{padding:0 18px;text-align:center;z-index:1;animation:titleRise .75s .35s both}
+#openTitle{display:block;font-size:clamp(30px,4vw,54px);line-height:1.4;background:linear-gradient(110deg,#9cfaff,#fff 50%,#c4a2ff);background-clip:text;color:transparent}
+#openText{color:#c4d3f6;font-size:clamp(15px,1.6vw,21px);margin-top:5px;text-wrap:balance}
+.openProgress{position:absolute;bottom:0;height:3px;width:100%;background:linear-gradient(90deg,#9964ff,#86faff);box-shadow:0 0 20px #6edfff;transform-origin:left;animation:passTime 4.9s linear both}
+.sonarBoard{transform-origin:450px 155px;animation:arrive 1s both}
+.iris{animation:ignite .72s .54s both}
+.lids{transform-origin:450px 156px;animation:eyesOpen 4.9s both;filter:drop-shadow(0 0 9px #3ac2ff)}
+.pingOut,.pingBack{animation:sendPulse 1.17s var(--wait) both;filter:drop-shadow(0 0 5px currentColor)}
+.pingBack{animation-name:returnPulse}
+.targetBox{animation:bounceSound 4.9s both}
+@keyframes arrive{from{opacity:0;transform:translateY(36px) scale(.82)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes eyesOpen{0%,12%{transform:scaleY(.01);opacity:0}16%{transform:scaleY(.03);opacity:.8}32%,74%{transform:scaleY(1);opacity:1}82%{transform:scaleY(1.07);opacity:1}100%{transform:scaleY(1);opacity:.95}}
+@keyframes ignite{from{opacity:0}to{opacity:.97}}
+@keyframes sendPulse{0%{opacity:0;transform:translate(305px,244px) scale(.35)}15%,83%{opacity:1}100%{opacity:0;transform:translate(450px,418px) scale(1.25)}}
+@keyframes returnPulse{0%{opacity:0;transform:translate(450px,418px) scale(1.25)}15%,83%{opacity:1}100%{opacity:0;transform:translate(595px,244px) scale(.4)}}
+@keyframes bounceSound{0%{opacity:0}25%,46%{opacity:.25}52%,61%{opacity:1;filter:drop-shadow(0 0 13px #ffa94d)}100%{opacity:.86}}
+@keyframes titleRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes passTime{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes openExit{from{opacity:1}to{opacity:0}}
+@keyframes stardrift{to{transform:translateY(-35px)}}
+#replayIntro{cursor:pointer;border:0;padding:0;background:transparent;min-height:44px}
+#replayIntro:hover .logo{box-shadow:0 0 19px #8da8ff99}#replayIntro .logo{color:white}
+.replayLink{margin:0 auto 16px;display:flex;color:var(--accent);border:1px solid var(--line)}
+@media(max-width:600px){.openingArt{width:113vw;margin-bottom:22px}#openText{max-width:310px}.stage{padding-bottom:80px}}
+@media(max-height:490px){.openingArt{width:93vh;margin:0}.stage{padding:8px 0}.openingBar{top:10px}#openTitle{font-size:23px}#openText{font-size:13px}}
+.still #opening[open],.still #opening *,.still .stage:before{animation:none!important}
+.still .pingOut,.still .pingBack,.still .openProgress{display:none}
+@media(forced-colors:active){#openTitle{color:CanvasText}}#places{padding:20px;margin:0 0 24px}#places p{margin:8px 0;color:var(--sub)}#mapWindow{width:100%;height:clamp(260px,37vh,420px);border:none;border-radius:14px;background:#e6edfa;display:block}.mapButtons{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}.mapButtons a{color:var(--accent);font-weight:bold}#locate{background:#5844cf;color:white}#locate:disabled{opacity:.62;cursor:default}#places [hidden]{display:none}#places #mapMsg{color:var(--ink)}#places small{display:block;margin:9px 0}#tagPanel{margin-bottom:18px}#mapWindow{height:clamp(340px,52vh,600px);position:relative;isolation:isolate;color:#233654;color-scheme:light}#places{isolation:isolate}#fixAge{color:var(--cyan);background:var(--blue);border-radius:12px;padding:6px 12px}#fixAge.oldFix{background:var(--amber);color:var(--orange)}#places button:disabled{opacity:.6}#mapWindow .leaflet-control-zoom a{width:38px;height:38px;line-height:38px}@media(max-width:600px){#places{padding:13px}#places button{padding:9px;font-size:13px}}</style>
+<body><dialog id="opening" aria-labelledby="openTitle" aria-describedby="openText">
+<div class="stage"><div class="openingBar"><div class="word">SAMRT <span>CANE</span></div><button id="skipIntro" autofocus>ข้าม <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2l9 6-9 6zm10 0h2v12h-2z"/></svg></button></div>
+<div class="openingArt"><svg viewBox="0 0 900 500" aria-hidden="true">
+<defs>
+<linearGradient id="steel" x1="0" y1=".2" x2="1" y2=".8"><stop stop-color="#586586"/><stop offset=".18" stop-color="#edfaff"/><stop offset=".32" stop-color="#8297bc"/><stop offset=".52" stop-color="#32466e"/><stop offset=".78" stop-color="#efffff"/><stop offset="1" stop-color="#547bad"/></linearGradient>
+<linearGradient id="pcb" x2=".2" y2="1"><stop stop-color="#2444ac"/><stop offset=".56" stop-color="#102761"/><stop offset="1" stop-color="#13194a"/></linearGradient>
+<radialGradient id="cone"><stop stop-color="#5370a1"/><stop offset=".85" stop-color="#273353"/><stop offset="1" stop-color="#03091a"/></radialGradient>
+<radialGradient id="lens"><stop stop-color="#090c36"/><stop offset=".5" stop-color="#644fff"/><stop offset=".72" stop-color="#0285d3"/><stop offset="1" stop-color="#23ecff" stop-opacity=".2"/></radialGradient>
+<linearGradient id="eyeRay"><stop stop-color="#9c75ff" stop-opacity=".2"/><stop offset=".5" stop-color="#cbffff"/><stop offset="1" stop-color="#49e6ff"/></linearGradient>
+<pattern id="grille" width="7" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="1.8" r="1.65" fill="#010519"/><circle cx="5.5" cy="4.8" r="1.65" fill="#010519"/></pattern>
+<g id="transducer">
+<circle cy="6" r="87" fill="#030718" stroke="#343989" stroke-width="3"/>
+<circle r="87" fill="url(#steel)" stroke="#a5c5ff" stroke-width="1.4"/>
+<circle r="80" fill="none" stroke="#132247" stroke-width="2"/>
+<circle r="76" fill="#121d3c" stroke="url(#steel)" stroke-width="5"/>
+<circle r="71" fill="url(#cone)"/><circle r="71" fill="url(#grille)"/>
+<circle r="66" stroke="#84cbff" stroke-opacity=".45" fill="none" stroke-dasharray="1 5" stroke-width="4"/>
+<g class="iris"><circle r="53" fill="url(#lens)" stroke="#7afaff" stroke-width="2"/><circle r="41" stroke="#7deaff" stroke-opacity=".7" stroke-width="13" stroke-dasharray="1 3" fill="none"/>
+<circle r="28" fill="#040b22" stroke="#79e9ff" stroke-width="2"/><ellipse cx="-15" cy="-17" rx="10" ry="7" transform="rotate(-32 -15 -17)" fill="#efffff"/><circle cx="12" cy="10" r="4" fill="#92faff"/></g>
+</g>
+<g id="lidShape" fill="none" stroke="url(#eyeRay)" stroke-linecap="round"><path d="M-167 0Q-10-189 139 0Q-10 169-167 0Z" stroke-width="5"/><path d="M-190-9Q-30-197 115-48" stroke-width="2" opacity=".57"/></g>
+</defs>
+<g stroke="#736eff" stroke-opacity=".21" fill="none"><path d="M310 239L-190 498"/><path d="M327.5 239L-110 498"/><path d="M345 239L-30 498"/><path d="M362.5 239L50 498"/><path d="M380 239L130 498"/><path d="M397.5 239L210 498"/><path d="M415 239L290 498"/><path d="M432.5 239L370 498"/><path d="M450 239L450 498"/><path d="M467.5 239L530 498"/><path d="M485 239L610 498"/><path d="M502.5 239L690 498"/><path d="M520 239L770 498"/><path d="M537.5 239L850 498"/><path d="M555 239L930 498"/><path d="M572.5 239L1010 498"/><path d="M590 239L1090 498"/><path d="M60 275H840"/><path d="M60 291H840"/><path d="M60 313H840"/><path d="M60 342H840"/><path d="M60 380H840"/><path d="M60 430H840"/><path d="M60 492H840"/></g>
+<g class="sonarBoard">
+<rect x="181" y="53" width="538" height="222" rx="24" fill="#0a1444" stroke="#6467d9" stroke-width="3"/><rect x="181" y="46" width="538" height="222" rx="24" fill="url(#pcb)" stroke="#78baff" stroke-width="2"/>
+<g fill="#030828" stroke="url(#steel)" stroke-width="4"><circle cx="203" cy="68" r="8"/><circle cx="203" cy="245" r="8"/><circle cx="697" cy="68" r="8"/><circle cx="697" cy="245" r="8"/></g>
+<g fill="none" stroke="#6387db" stroke-width="2" opacity=".65"><path d="M226 59H399l24 24v54M674 59H501l-24 24v54M423 246V210l-16-16v-29"/><path d="M226 64H399l29 29v54M674 64H501l-29 29v54M441 246V210l-16-16v-29"/><path d="M226 69H399l34 34v54M674 69H501l-34 34v54M459 246V210l-16-16v-29"/><path d="M226 74H399l39 39v54M674 74H501l-39 39v54M477 246V210l-16-16v-29"/></g>
+<rect x="427" y="131" width="46" height="47" rx="5" fill="#050b1d" stroke="#6f83bc"/><circle cx="450" cy="104" r="5" fill="#70ffee"/>
+<path d="M423 249v30" stroke="url(#steel)" stroke-width="8"/><circle cx="423" cy="248" r="6" fill="#141439" stroke="#ffe3a5" stroke-width="3"/><path d="M441 249v30" stroke="url(#steel)" stroke-width="8"/><circle cx="441" cy="248" r="6" fill="#141439" stroke="#ffe3a5" stroke-width="3"/><path d="M459 249v30" stroke="url(#steel)" stroke-width="8"/><circle cx="459" cy="248" r="6" fill="#141439" stroke="#ffe3a5" stroke-width="3"/><path d="M477 249v30" stroke="url(#steel)" stroke-width="8"/><circle cx="477" cy="248" r="6" fill="#141439" stroke="#ffe3a5" stroke-width="3"/>
+<use href="#transducer" x="305" y="156"/><use href="#transducer" x="595" y="156"/></g>
+<g class="lids"><use href="#lidShape" transform="translate(305 156)"/><use href="#lidShape" transform="translate(595 156) scale(-1 1)"/></g>
+<g fill="none" stroke-width="4" stroke-linecap="round"><path class="pingOut" style="--wait:1.25s" stroke="#5cf5ff" d="M-59-9Q0 12 59-9"/><path class="pingBack" style="--wait:2.42s" stroke="#c4a1ff" d="M-59 9Q0-12 59 9"/><path class="pingOut" style="--wait:1.41s" stroke="#5cf5ff" d="M-59-9Q0 12 59-9"/><path class="pingBack" style="--wait:2.58s" stroke="#c4a1ff" d="M-59 9Q0-12 59 9"/><path class="pingOut" style="--wait:1.57s" stroke="#5cf5ff" d="M-59-9Q0 12 59-9"/><path class="pingBack" style="--wait:2.7399999999999998s" stroke="#c4a1ff" d="M-59 9Q0-12 59 9"/></g>
+<g class="targetBox" stroke="#ffc788" stroke-width="2.5" stroke-linejoin="round"><path d="M364 446L391 418H509L536 446V478H364Z" fill="#643764"/><path d="M364 446H536L509 418H391Z" fill="#ffbb84" fill-opacity=".68"/><path d="M345 449v-20h19m172 0h19v20" stroke-width="4" fill="none"/></g>
+</svg></div>
+<div class="openCaption"><h1 id="openTitle">ดวงตาจากคลื่นเสียง</h1><p id="openText">ไม้เท้าอัจฉริยะใช้เสียงสะท้อนช่วยบอกระยะสิ่งกีดขวาง</p></div>
+<div class="openProgress"></div></div></dialog><div id="auroraSky" aria-hidden="true"><svg viewBox="0 0 1400 900" preserveAspectRatio="none" fill="none"><defs><linearGradient id="skyGlow"><stop stop-color="#53cdff"/><stop offset=".36" stop-color="#7559ff"/><stop offset=".67" stop-color="#ea79ff"/><stop offset="1" stop-color="#47e5ff"/></linearGradient></defs><g stroke="url(#skyGlow)" stroke-width="1"><path opacity=".24" d="M0 280 C310 40 490 820 810 504 S1200 662 1400 294"/><path opacity=".24" d="M0 289 C310 43 490 805 810 511 S1200 676 1400 304"/><path opacity=".24" d="M0 298 C310 46 490 790 810 518 S1200 690 1400 314"/><path opacity=".24" d="M0 307 C310 49 490 775 810 525 S1200 704 1400 324"/><path opacity=".24" d="M0 316 C310 52 490 760 810 532 S1200 718 1400 334"/><path opacity=".24" d="M0 325 C310 55 490 745 810 539 S1200 732 1400 344"/><path opacity=".24" d="M0 334 C310 58 490 730 810 546 S1200 746 1400 354"/><path opacity=".24" d="M0 343 C310 61 490 715 810 553 S1200 760 1400 364"/><path opacity=".24" d="M0 352 C310 64 490 700 810 560 S1200 774 1400 374"/><path opacity=".24" d="M0 361 C310 67 490 685 810 567 S1200 788 1400 384"/><path opacity=".24" d="M0 370 C310 70 490 670 810 574 S1200 802 1400 394"/><path opacity=".24" d="M0 379 C310 73 490 655 810 581 S1200 816 1400 404"/><path opacity=".24" d="M0 388 C310 76 490 640 810 588 S1200 830 1400 414"/><path opacity=".24" d="M0 397 C310 79 490 625 810 595 S1200 844 1400 424"/><path opacity=".24" d="M0 406 C310 82 490 610 810 602 S1200 858 1400 434"/><path opacity=".24" d="M0 415 C310 85 490 595 810 609 S1200 872 1400 444"/></g></svg></div><header><nav><button class="brand" id="replayIntro" title="เล่นฉากเปิดอีกครั้ง" aria-label="SAMRT CANE เล่นฉากเปิดอีกครั้ง"><div class="logo"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"><path d="M5 11a5 5 0 1 1 9 3L6 28M19 16q5-5 1-10M24 20q9-9 1-18"/></svg></div><div>SAMRT <span>CANE</span></div></button><div class=links><span class="mut clock" id="clock"></span><button id="motion" aria-label="ลดการเคลื่อนไหว"></button><button id="theme" aria-label="สลับธีม"></button></div></nav></header>
+<main><section id="tagPanel"><svg class="waves" viewBox="0 0 1150 300" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ribbon"><stop stop-color="#ab7dff" stop-opacity="0"/><stop offset=".23" stop-color="#a06bff"/><stop offset=".56" stop-color="#75e5ff"/><stop offset="1" stop-color="#ec9bff"/></linearGradient></defs><g fill="none" stroke="url(#ribbon)" stroke-width=".85"><path opacity="0.21" d="M320 275 C580 310 525 75 766 154 S1010 212 1190 35"/><path opacity="0.23439417827218964" d="M320 273 C580 304 525 78 766 156 S1010 205 1190 40"/><path opacity="0.2584875035603469" d="M320 271 C580 298 525 81 766 158 S1010 198 1190 45"/><path opacity="0.2819828332951535" d="M320 269 C580 292 525 84 766 160 S1010 191 1190 50"/><path opacity="0.3045903999762382" d="M320 267 C580 286 525 87 766 162 S1010 184 1190 55"/><path opacity="0.3260313848698104" d="M320 265 C580 280 525 90 766 164 S1010 177 1190 60"/><path opacity="0.34604135667534214" d="M320 263 C580 274 525 93 766 166 S1010 170 1190 65"/><path opacity="0.3643735327522818" d="M320 261 C580 268 525 96 766 168 S1010 163 1190 70"/><path opacity="0.38080182268614526" d="M320 259 C580 262 525 99 766 170 S1010 156 1190 75"/><path opacity="0.3951236166577372" d="M320 257 C580 256 525 102 766 172 S1010 149 1190 80"/><path opacity="0.4071622842265904" d="M320 255 C580 250 525 105 766 174 S1010 142 1190 85"/><path opacity="0.4167693527111719" d="M320 253 C580 244 525 108 766 176 S1010 135 1190 90"/><path opacity="0.4238263382999288" d="M320 251 C580 238 525 111 766 178 S1010 128 1190 95"/><path opacity="0.4282462073101127" d="M320 249 C580 232 525 114 766 180 S1010 121 1190 100"/><path opacity="0.4299744495727025" d="M320 247 C580 226 525 117 766 182 S1010 114 1190 105"/><path opacity="0.42898975070538825" d="M320 245 C580 220 525 120 766 184 S1010 107 1190 110"/><path opacity="0.42530425498248414" d="M320 243 C580 214 525 123 766 186 S1010 100 1190 115"/><path opacity="0.41896341555980054" d="M320 241 C580 208 525 126 766 188 S1010 93 1190 120"/><path opacity="0.41004543390164994" d="M320 239 C580 202 525 129 766 190 S1010 86 1190 125"/><path opacity="0.398660295323523" d="M320 237 C580 196 525 132 766 192 S1010 79 1190 130"/><path opacity="0.3849484125450708" d="M320 235 C580 190 525 135 766 194 S1010 72 1190 135"/><path opacity="0.36907889398243143" d="M320 233 C580 184 525 138 766 196 S1010 65 1190 140"/><path opacity="0.35124745813702163" d="M320 231 C580 178 525 141 766 198 S1010 58 1190 145"/><path opacity="0.3316740198026016" d="M320 229 C580 172 525 144 766 200 S1010 51 1190 150"/><path opacity="0.31059997785987864" d="M320 227 C580 166 525 147 766 202 S1010 44 1190 155"/><path opacity="0.2882852381082345" d="M320 225 C580 160 525 150 766 204 S1010 37 1190 160"/><path opacity="0.2650050078519398" d="M320 223 C580 154 525 153 766 206 S1010 30 1190 165"/><path opacity="0.24104640177317077" d="M320 221 C580 148 525 156 766 208 S1010 23 1190 170"/><path opacity="0.216704900951537" d="M320 219 C580 142 525 159 766 210 S1010 16 1190 175"/><path opacity="0.19228070870097277" d="M320 217 C580 136 525 162 766 212 S1010 9 1190 180"/><path opacity="0.16807504816739322" d="M320 215 C580 130 525 165 766 214 S1010 2 1190 185"/><path opacity="0.14438644734877992" d="M320 213 C580 124 525 168 766 216 S1010 -5 1190 190"/></g><g class="stars" fill="#fff"><circle cx="395" cy="0" r="1.35" opacity="0.3"/><circle cx="532" cy="87" r="0.6" opacity="0.45999999999999996"/><circle cx="669" cy="174" r="0.6" opacity="0.62"/><circle cx="806" cy="261" r="0.6" opacity="0.78"/><circle cx="943" cy="49" r="0.6" opacity="0.3"/><circle cx="1080" cy="136" r="1.35" opacity="0.45999999999999996"/><circle cx="467" cy="223" r="0.6" opacity="0.62"/><circle cx="604" cy="11" r="0.6" opacity="0.78"/><circle cx="741" cy="98" r="0.6" opacity="0.3"/><circle cx="878" cy="185" r="0.6" opacity="0.45999999999999996"/><circle cx="1015" cy="272" r="1.35" opacity="0.62"/><circle cx="402" cy="60" r="0.6" opacity="0.78"/><circle cx="539" cy="147" r="0.6" opacity="0.3"/><circle cx="676" cy="234" r="0.6" opacity="0.45999999999999996"/><circle cx="813" cy="22" r="0.6" opacity="0.62"/><circle cx="950" cy="109" r="1.35" opacity="0.78"/><circle cx="1087" cy="196" r="0.6" opacity="0.3"/><circle cx="474" cy="283" r="0.6" opacity="0.45999999999999996"/><circle cx="611" cy="71" r="0.6" opacity="0.62"/><circle cx="748" cy="158" r="0.6" opacity="0.78"/><circle cx="885" cy="245" r="1.35" opacity="0.3"/><circle cx="1022" cy="33" r="0.6" opacity="0.45999999999999996"/><circle cx="409" cy="120" r="0.6" opacity="0.62"/><circle cx="546" cy="207" r="0.6" opacity="0.78"/><circle cx="683" cy="294" r="0.6" opacity="0.3"/><circle cx="820" cy="82" r="1.35" opacity="0.45999999999999996"/><circle cx="957" cy="169" r="0.6" opacity="0.62"/><circle cx="1094" cy="256" r="0.6" opacity="0.78"/><circle cx="481" cy="44" r="0.6" opacity="0.3"/><circle cx="618" cy="131" r="0.6" opacity="0.45999999999999996"/><circle cx="755" cy="218" r="1.35" opacity="0.62"/><circle cx="892" cy="6" r="0.6" opacity="0.78"/><circle cx="1029" cy="93" r="0.6" opacity="0.3"/><circle cx="416" cy="180" r="0.6" opacity="0.45999999999999996"/><circle cx="553" cy="267" r="0.6" opacity="0.62"/><circle cx="690" cy="55" r="1.35" opacity="0.78"/><circle cx="827" cy="142" r="0.6" opacity="0.3"/><circle cx="964" cy="229" r="0.6" opacity="0.45999999999999996"/><circle cx="1101" cy="17" r="0.6" opacity="0.62"/><circle cx="488" cy="104" r="0.6" opacity="0.78"/><circle cx="625" cy="191" r="1.35" opacity="0.3"/><circle cx="762" cy="278" r="0.6" opacity="0.45999999999999996"/><circle cx="899" cy="66" r="0.6" opacity="0.62"/><circle cx="1036" cy="153" r="0.6" opacity="0.78"/><circle cx="423" cy="240" r="0.6" opacity="0.3"/><circle cx="560" cy="28" r="1.35" opacity="0.45999999999999996"/><circle cx="697" cy="115" r="0.6" opacity="0.62"/><circle cx="834" cy="202" r="0.6" opacity="0.78"/><circle cx="971" cy="289" r="0.6" opacity="0.3"/><circle cx="1108" cy="77" r="0.6" opacity="0.45999999999999996"/><circle cx="495" cy="164" r="1.35" opacity="0.62"/><circle cx="632" cy="251" r="0.6" opacity="0.78"/><circle cx="769" cy="39" r="0.6" opacity="0.3"/><circle cx="906" cy="126" r="0.6" opacity="0.45999999999999996"/><circle cx="1043" cy="213" r="0.6" opacity="0.62"/><circle cx="430" cy="1" r="1.35" opacity="0.78"/><circle cx="567" cy="88" r="0.6" opacity="0.3"/><circle cx="704" cy="175" r="0.6" opacity="0.45999999999999996"/><circle cx="841" cy="262" r="0.6" opacity="0.62"/><circle cx="978" cy="50" r="0.6" opacity="0.78"/><circle cx="1115" cy="137" r="1.35" opacity="0.3"/><circle cx="502" cy="224" r="0.6" opacity="0.45999999999999996"/><circle cx="639" cy="12" r="0.6" opacity="0.62"/><circle cx="776" cy="99" r="0.6" opacity="0.78"/><circle cx="913" cy="186" r="0.6" opacity="0.3"/><circle cx="1050" cy="273" r="1.35" opacity="0.45999999999999996"/><circle cx="437" cy="61" r="0.6" opacity="0.62"/><circle cx="574" cy="148" r="0.6" opacity="0.78"/><circle cx="711" cy="235" r="0.6" opacity="0.3"/><circle cx="848" cy="23" r="0.6" opacity="0.45999999999999996"/></g></svg><svg id="tagArt" class="tagart" viewBox="0 0 480 260" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+<defs><linearGradient id="shell" x2=".8" y2=".8"><stop stop-color="#b3c4ff"/><stop offset=".23" stop-color="#424875"/><stop offset=".68" stop-color="#191c31"/><stop offset="1" stop-color="#0b0d20"/></linearGradient><linearGradient id="rim"><stop stop-color="#c3ceff"/><stop offset=".4" stop-color="#626781"/><stop offset=".9" stop-color="#191b37"/></linearGradient><radialGradient id="dial" cx=".3" cy="0" r="1"><stop stop-color="#585d8a"/><stop offset="1" stop-color="#191d31"/></radialGradient><filter id="shade" x="-60%" y="-60%" width="230%" height="240%"><feDropShadow dx="5" dy="16" stdDeviation="10" flood-color="#0c073c" flood-opacity=".55"/></filter><path id="shape" fill-rule="evenodd" d="M-38-61C-26-103 26-103 38-61L62 24C80 108-80 108-62 24ZM-19-53a19 19 0 1 0 38 0a19 19 0 1 0-38 0"/></defs>
+<g transform="translate(243 128)" fill="none" stroke="#d7eeff"><g class="orbit"><circle r="107" opacity="0.44"/><circle r="141" opacity="0.365"/><circle r="178" opacity="0.29000000000000004"/><circle r="218" opacity="0.21500000000000002"/><circle r="263" opacity="0.14"/><circle r="125" stroke-dasharray="1 8" opacity=".5"/><g fill="#bcfaff"><circle cx="-107" cy="91" r="3"/><circle cx="135" cy="-116" r="4"/><circle cx="165" cy="67" r="3"/><circle cx="-172" cy="-46" r="3"/></g></g><g id="floatUnit"><g id="turn" filter="url(#shade)" stroke="none"><use href="#shape" x="7" y="6" fill="#080c20"/><use href="#shape" fill="url(#shell)" stroke="url(#rim)" stroke-width="2"/><circle cy="-53" r="21" stroke="url(#rim)" stroke-width="6"/><circle cy="33" r="36" fill="#0b0f23" stroke="#45485e"/><circle cy="32" r="33" fill="url(#dial)" stroke="#16172d" stroke-width="2"/><circle cy="-12" r="3.5" fill="#0d1023"/><circle id="led" cy="-12" r="2" fill="#bdc9eb"/></g>
+</g><g transform="translate(103 -32)"><circle r="24" fill="#eff3ff" stroke="none"/><path d="M-8-8L6 6 0 12V-12L6-6-8 8" stroke="#5246dc" stroke-linecap="round" stroke-width="2.4"/></g></g></svg><div class="tagcopy"><div class=eyebrow><i data-i="ble"></i> iTag &nbsp; / &nbsp; Bluetooth</div><div role="status"><b id="tagState">ยังไม่ได้เชื่อมต่อ</b><p id="note">เปิด Bluetooth แล้วเลือก iTag ของคุณบนเครื่องนี้</p></div><p>เมื่อเชื่อมต่อ เว็บจะขอตำแหน่งของเครื่องนี้เพื่อบันทึกจุดที่พบแท็กล่าสุด เว็บส่งพิกัดไปยัง Google Maps เพื่อแสดงหมุด และ BigDataCloud เพื่อค้นหาชื่อพื้นที่ เมื่อกดดูถนน เว็บส่งพิกัดให้ Photon เพื่อค้นหาข้อมูล OpenStreetMap เปิดหน้านี้ไว้ระหว่างใช้งาน</p><button id="connect">เลือก iTag และเชื่อมต่อ</button><div class="mapButtons"><button id="ringTag" disabled>เรียก iTag</button><label><input type="checkbox" id="lossTone"> เตือนบนเครื่องนี้เมื่อแท็กหลุด</label></div><small id="ringInfo" role="status"></small><p id="last">เชื่อมต่อระยะใกล้เท่านั้น · ไม่มีพิกัด GPS</p></div></section>
+<section><h2>ขาดการเชื่อมต่อครั้งล่าสุด</h2><p id="lossTime" role="status">ยังไม่มีบันทึก</p><div class="mapButtons"><button id="viewLoss" hidden>ดูหมุดจุดที่พบล่าสุด</button><a id="lossPlace" hidden target="_blank" rel="noopener noreferrer">ดูจุดล่าสุด</a><button id="clearLoss">ล้างบันทึก</button></div><iframe id="lossMap" allowfullscreen hidden title="จุดที่เครื่องพบแท็กครั้งล่าสุด" style="width:100%;height:340px;border:0"></iframe></section><section id="places"><h2><i data-i="pin"></i>แผนที่จุดที่พบ iTag</h2>
+<p>พกโทรศัพท์ที่เปิดเว็บไปกับ iTag และเปิดหน้านี้ไว้ เมื่อ Bluetooth หลุดจะหยุดรับพิกัด</p>
+<div class="mapButtons"><button id="locate" disabled>เริ่มติดตามขณะเดิน</button><button id="centerMe" disabled>กลับไปที่หมุด</button><button hidden id="forgetPin">หยุดและล้างเส้นทาง</button></div>
+<div class="mapButtons"><b id="fixAge">ยังไม่มีพิกัด</b><span id="acc"></span></div>
+<h3 id="placeName" aria-live="polite">รอพิกัดเพื่อระบุบริเวณ</h3><div class="mapButtons"><a hidden id="openPin" target="_blank" rel="noopener noreferrer">เปิดจุดล่าสุดใน Google Maps ↗</a></div><button disabled id="findStreet">ดูถนนหรือสถานที่ใกล้หมุด</button><p hidden id="streetResult" role="status"></p><p id="streetHelp" role="status">รอพิกัดจากเครื่องที่เปิดเว็บ</p>
+<iframe id="streetMap" allowfullscreen title="Google Maps แสดงพิกัดเครื่องที่พบ iTag" hidden style="width:100%;height:clamp(330px,58vh,560px);border:0;border-radius:14px" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<details id="walkDetails" hidden><summary>ดูเส้นทางที่เดินและวงความคลาดเคลื่อน</summary><div id="mapWindow" aria-label="แผนที่เส้นทางเดิน">กำลังโหลดแผนที่…</div></details>
+
+<p id="mapMsg">รอพิกัดจากเครื่องที่เปิดเว็บ</p>
+<small id="pinInfo" role="status"></small>
+
+<small>ลากแผนที่เพื่อดูรอบ ๆ แตะ + เพื่อซูมเข้า · เส้นทางอยู่ในหน้านี้จนกว่าจะล้างหรือโหลดใหม่ เมื่อเริ่มติดตาม เว็บส่งพิกัดให้ Google Maps เพื่อแสดงหมุดบนถนน และส่งพิกัดไป Google เมื่อกดลิงก์</small></section>
+<footer><button class="replayLink" id="replayFooter"><i data-i="play"></i>เล่นฉากเปิดอีกครั้ง</button>SAMRT CANE</footer></main>
+<script>
+const $=id=>document.getElementById(id),paths={sun:'M17 12a5 5 0 1 1-10 0a5 5 0 1 1 10 0 M12 1v2M12 21v2M1 12h2M21 12h2M4 4l1.5 1.5M18.5 18.5L20 20M4 20l1.5-1.5M18.5 5.5L20 4',moon:'M20 15A9 9 0 0 1 9 3 9 9 0 1 0 20 15Z',move:'M2 12h4L9 4l5 16 3-8h5',still:'M2 12h4L9 4l5 16 3-8h5M3 3l18 18',ble:"M5 6L18 17L12 22V2L18 7L5 18",
+demo:'M8 3h8M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8',
+pin:'M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0 M15 10a3 3 0 1 1-6 0a3 3 0 1 1 6 0',
+drop:'M12 2Q5 11 5 15a7 7 0 1 0 14 0Q19 11 12 2M9 15q0 2 2 3',
+scan:'M3 8V3h5M16 3h5v5M3 16v5h5M16 21h5v-5M3 12h18',
+heart:'M12 21L3 12C-2 4 8 0 12 7C16 0 26 4 21 12Z',
+wifi:'M2 8Q12 0 22 8M5 12Q12 6 19 12M8 16Q12 12 16 16M12 20h.1',
+chip:'M5 5H19V19H5ZM9 9H15V15H9ZM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3',
+bell:'M4 18h16l-2-4V9a6 6 0 0 0-12 0v5ZM10 21q2 2 4 0',
+plus:'M4 12h16M12 4v16',minus:'M4 12h16',target:'M20 12a8 8 0 1 1-16 0a8 8 0 1 1 16 0M12 1v5m0 12v5M1 12h5m12 0h5M12 12h.1',pause:'M8 5v14M16 5v14',play:'M6 4L20 12L6 20Z'};
+function icon(k){return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="'+paths[k]+'"/></svg>'}
+document.querySelectorAll('[data-i]').forEach(i=>i.innerHTML=icon(i.dataset.i))
+let tag=null,watch=null,epoch=0,following=true,fix=null,trail=[],mapView,route,point,ring,beginAt=0,prev=null,active=false
+const streetFrame=$('streetMap')
+let shownFix=null
+function googleMapUrl(coordinates,accuracy){
+ const zoom=accuracy>1000?13:accuracy>250?15:accuracy>60?17:18
+ const params=new URLSearchParams({q:coordinates.join(','),z:String(zoom),hl:'th',output:'embed'})
+ return 'https://maps.google.com/maps?'+params
+}
+function displayStreet(force=false){
+ if(!fix)return
+ if(!force && shownFix && (fix.t-shownFix.t<5000 || (distance(fix.ll,shownFix.ll)<4 && Math.abs(shownFix.a-fix.a)<10)))return
+ shownFix=fix
+ streetFrame.src=googleMapUrl(fix.ll,fix.a)
+ streetFrame.hidden=false
+ $('streetHelp').textContent='📍 หมุดบน Google Maps คือพิกัดเครื่อง เวลา '+time(fix.t)+' น. · ความแม่นยำ ±'+Math.round(fix.a)+' ม.'
+}
+const mapBox=$('mapWindow'),geoBtn=$('locate'),msg=$('mapMsg'),info=$('pinInfo')
+function mapInit(){
+ if(mapView||!window.L)return
+ mapBox.textContent=''
+ mapView=L.map(mapBox,{maxZoom:21,minZoom:3,zoomControl:true,scrollWheelZoom:false}).setView([0,0],3)
+ L.control.scale({imperial:false}).addTo(mapView)
+ route=L.polyline([],{color:'#6637e8',weight:5,opacity:.88}).addTo(mapView)
+ mapView.on('dragstart',()=>{following=false;followUI()})
+ if(fix)drawFix(true)
+}
+function followUI(){
+ $('centerMe').disabled=!fix
+ $('centerMe').textContent='กลับไปที่หมุดล่าสุด'
+ $('centerMe').setAttribute('aria-pressed',String(following&&active))
+}
+function pinControls(){
+ geoBtn.disabled=!active&&!tag?.gatt?.connected
+ geoBtn.textContent=active?'หยุดติดตาม':'เริ่มติดตามขณะเดิน'
+ if(!active&&!fix)info.textContent=tag?.gatt?.connected?'เชื่อมต่อแล้ว กดเริ่มเพื่อขอสิทธิ์ตำแหน่ง':'เชื่อมต่อ iTag ก่อนเริ่มติดตาม'
+ followUI()
+}
+function age(){
+ if(!fix){$('fixAge').textContent='ยังไม่มีพิกัด';return}
+ let elapsed=Math.max(0,Math.floor((Date.now()-fix.t)/1000))
+ const stale=elapsed>=15||!active||fix.t<beginAt
+ $('fixAge').textContent=(stale?'จุดล่าสุด · ':'อัปเดต ')+elapsed+' วินาทีก่อน'
+ $('fixAge').classList.toggle('oldFix',stale)
+ if(point)point.setStyle({fillColor:stale?'#65758b':'#146dff'})
+}
+function drawFix(first){
+ if(!mapView)return
+ const ll=fix.ll
+ if(!point){
+ ring=L.circle(ll,{radius:fix.a,color:'#1b73e4',weight:1,fillOpacity:.14,interactive:false}).addTo(mapView)
+ point=L.circleMarker(ll,{radius:9,color:'#fff',weight:3,fillOpacity:1,fillColor:'#146dff'}).addTo(mapView)
+ }
+ ring.setLatLng(ll).setRadius(fix.a);point.setLatLng(ll);route.setLatLngs(trail)
+ if(following){if(first)mapView.fitBounds(ring.getBounds(),{maxZoom:18,padding:[20,20],animate:false});else mapView.panTo(ll,{animate:false})}
+}
+function stopWalk(reason){
+ active=false;epoch++
+ if(watch!==null){navigator.geolocation.clearWatch(watch);watch=null}
+ pinControls();age();info.textContent=reason
+}
+function distance(a,b){
+ const r=Math.PI/180
+ return Math.hypot((a[0]-b[0])*111195,(a[1]-b[1])*111195*Math.cos(a[0]*r))
+}
+function startWalk(){
+ if(active){stopWalk('หยุดติดตามแล้ว');return}
+ if(!tag?.gatt?.connected)return
+ const id=++epoch,device=tag
+ active=true;following=true;beginAt=Date.now();prev=null;pinControls();age()
+ info.textContent='กำลังรอพิกัดใหม่จากเครื่องนี้…'
+ function error(e){
+ if(id!==epoch)return
+ if(e.code===1)return stopWalk('ไม่ได้รับสิทธิ์ตำแหน่ง โปรดอนุญาตในเบราว์เซอร์แล้วเริ่มอีกครั้ง')
+ info.textContent='ยังหาพิกัดใหม่ไม่ได้ ลองออกสู่ที่โล่งและตรวจสอบบริการตำแหน่ง'
+ }
+ try{
+ watch=navigator.geolocation.watchPosition(p=>{
+ if(id!==epoch||!active)return
+ if(device!==tag)return
+ if(!device.gatt.connected)return drop(false)
+ let {latitude:y,longitude:x,accuracy:a}=p.coords,t=p.timestamp
+ if(![y,x,a,t].every(Number.isFinite)||a<0||t<beginAt-2000||(fix&&t<=fix.t))return
+ let first=!fix||fix.t<beginAt,ll=[y,x]
+ fix={ll,a,t};$('walkDetails').hidden=false;sessionFix=fix;$('findStreet').disabled=false;namePlace(fix);displayStreet(first)
+ if(a<=35){
+ if(!prev||t-prev.t>30000||distance(prev.ll,ll)>Math.max(45,(t-prev.t)*.006)){
+ trail.push([ll]);prev=fix
+ }else if(distance(prev.ll,ll)>=Math.max(1.5,Math.min(6,a*.28))){trail[trail.length-1].push(ll);prev=fix}
+ if(trail.length>20)trail.shift()
+ if(trail[trail.length-1].length>1200)trail[trail.length-1].shift()
+ }else prev=null
+ drawFix(first)
+ msg.textContent='พิกัดเครื่องนี้ · '+time(t)+' น. · '+y.toFixed(6)+', '+x.toFixed(6)
+ $('acc').textContent='ความแม่นยำ ±'+Math.round(a)+' ม.'
+ info.textContent=a>35?'ตำแหน่งคลาดเคลื่อนมาก จึงเว้นเส้นทางช่วงนี้ ลองเดินในที่โล่ง':'วงสีฟ้าแสดงขอบเขตความคลาดเคลื่อนโดยประมาณ'
+ $('openPin').href='https://www.google.com/maps/search/?api=1&query='+y+','+x
+ $('openPin').hidden=$('forgetPin').hidden=false;followUI();age()
+ },error,{enableHighAccuracy:true,maximumAge:0,timeout:20000})
+ }catch(e){stopWalk('เครื่องนี้ใช้ตำแหน่งไม่ได้ ลองเปิดด้วย Chrome ผ่าน HTTPS')}
+}
+geoBtn.onclick=startWalk
+$('walkDetails').ontoggle=()=>{if(mapView)mapView.invalidateSize()}
+$('centerMe').onclick=()=>{displayStreet(true);following=true;if(mapView&&fix)mapView.setView(fix.ll,Math.max(17,mapView.getZoom()));followUI()}
+$('forgetPin').onclick=()=>{
+ stopWalk('หยุดและล้างเส้นทางแล้ว');resetPlace();$('walkDetails').hidden=true;sessionFix=null;fix=prev=null;trail=[];shownFix=null;streetFrame.hidden=true;streetFrame.removeAttribute('src');$('streetHelp').textContent='รอพิกัดใหม่เพื่อดูถนน'
+ if(mapView){route.setLatLngs([]);if(point){point.remove();ring.remove();point=ring=null}mapView.setView([0,0],3,{animate:false})}
+ $('openPin').hidden=$('forgetPin').hidden=true;$('openPin').removeAttribute('href')
+ msg.textContent='ผังเส้นทาง · รอพิกัดใหม่';$('acc').textContent='';age();pinControls()
+}
+window.addEventListener('pagehide',()=>stopWalk('ออกจากหน้าเว็บแล้ว โปรดเริ่มติดตามใหม่'))
+setInterval(age,1000);pinControls()
+document.addEventListener('DOMContentLoaded',()=>{if(window.L)mapInit();else mapBox.textContent='โหลดแผนที่ไม่ได้ โปรดตรวจสอบอินเทอร์เน็ต หรือเปิดพิกัดล่าสุดใน Google Maps'})
+
+
+const ringBtn=$('ringTag'), lossTone=$('lossTone')
+let alertChar=null,ringing=false,toneContext=null
+function resetRing(){
+ alertChar=null;ringing=false;ringBtn.disabled=true;ringBtn.textContent='เรียก iTag'
+}
+async function setupRing(d){
+ resetRing()
+ try{
+  const service=await d.gatt.getPrimaryService(0x1802)
+  const c=await service.getCharacteristic(0x2a06)
+  if(tag!==d||!d.gatt.connected)return
+  if(!c.properties.writeWithoutResponse&&!c.properties.write)throw Error()
+  alertChar=c;ringBtn.disabled=false;$('ringInfo').textContent=''
+ }catch{if(tag===d)$('ringInfo').textContent='แท็กเชื่อมต่อแล้ว แต่ยังใช้คำสั่งเรียกเสียงกับรุ่นนี้ไม่ได้'}
+}
+ringBtn.onclick=async()=>{
+ const c=alertChar
+ if(!c)return
+ ringBtn.disabled=true
+ try{
+  const level=Uint8Array.of(ringing?0:2)
+  if(c.properties.writeWithoutResponse)await c.writeValueWithoutResponse(level)
+  else await c.writeValueWithResponse(level)
+  if(c!==alertChar)return
+  ringing=!ringing;ringBtn.textContent=ringing?'หยุดเสียง iTag':'เรียก iTag'
+  $('ringInfo').textContent='ส่งคำสั่งแล้ว'
+ }catch{if(c===alertChar)$('ringInfo').textContent='ส่งคำสั่งไม่สำเร็จ ลองเชื่อมต่อใหม่'}
+ finally{if(c===alertChar)ringBtn.disabled=false}
+}
+lossTone.onchange=async()=>{
+ if(!lossTone.checked)return
+ try{toneContext??=new AudioContext();await toneContext.resume()}
+ catch{lossTone.checked=false;$('ringInfo').textContent='เครื่องนี้ยังเปิดเสียงเตือนไม่ได้'}
+}
+function showLoss(entry){
+ $('lossMap').hidden=true;$('lossMap').removeAttribute('src');$('viewLoss').hidden=true
+ $('lossPlace').hidden=true
+ if(!entry){$('lossTime').textContent='ยังไม่มีบันทึก';return}
+ $('lossTime').textContent=entry.name+' · '+new Date(entry.time).toLocaleString('th-TH')
+ if(entry.ll?.length===2&&entry.ll.every(Number.isFinite)){
+  $('lossPlace').href='https://www.google.com/maps/search/?api=1&query='+entry.ll.join(',')
+  $('lossPlace').textContent='ดูพิกัดเครื่องล่าสุด เวลา '+new Date(entry.pointTime).toLocaleTimeString('th-TH')
+  $('lossPlace').hidden=false
+  if(entry.place)$('lossTime').textContent+=' · บริเวณ '+entry.place
+  $('viewLoss').hidden=false
+  if(Number.isFinite(entry.accuracy))$('lossTime').textContent+=' · พิกัดเครื่องคลาดเคลื่อน ±'+Math.round(entry.accuracy)+' ม.'
+  $('viewLoss').onclick=()=>{
+   $('lossMap').src=googleMapUrl(entry.ll,entry.accuracy)
+   $('lossMap').hidden=false
+  }
+ }else $('lossTime').textContent+=' · ไม่มีพิกัดจากเครื่อง'
+}
+let sessionFix=null, placeCache=null, placeEpoch=0
+let detailGeneration=0
+function describeFeature(p){
+ return [...new Set([p.name,[p.housenumber,p.street].filter(Boolean).join(' '),p.district,p.city,p.county,p.state,p.postcode].filter(Boolean))].join(' · ')
+}
+$('findStreet').onclick=async()=>{
+ const sample=fix
+ if(!sample)return
+ const generation=++detailGeneration
+ const result=$('streetResult')
+ result.hidden=false
+ result.textContent='กำลังค้นหารายละเอียดของหมุด…'
+ try{
+  const params=new URLSearchParams({lat:sample.ll[0],lon:sample.ll[1],limit:1,radius:0.2})
+  const response=await fetch('https://photon.komoot.io/reverse?'+params,{credentials:'omit',referrerPolicy:'no-referrer',headers:{'Accept-Language':'th,en;q=0.6'}})
+  if(!response.ok)throw Error()
+  const data=await response.json()
+  const label=describeFeature(data.features?.[0]?.properties||{})
+  if(generation!==detailGeneration)return
+  result.textContent=(label?'ใกล้ '+label:'ยังไม่มีรายละเอียดถนนใกล้หมุดนี้')+' · หมุดเวลา '+time(sample.t)+' น. · ±'+Math.round(sample.a)+' ม. · © OpenStreetMap'
+ }catch{
+  if(generation===detailGeneration)result.textContent='ค้นหารายละเอียดไม่ได้ในขณะนี้ กดเปิดจุดล่าสุดใน Google Maps เพื่อดูต่อ'
+ }
+}
+function resetPlace(){
+ detailGeneration++
+ $('findStreet').disabled=true
+ $('streetResult').hidden=true
+ placeCache=null
+ placeEpoch++
+ $('placeName').textContent='รอพิกัดเพื่อระบุบริเวณ'
+}
+async function namePlace(sample){
+ const key=placeEpoch
+ if(placeCache && distance(placeCache.ll,sample.ll)<100 && (placeCache.name || Date.now()-placeCache.started<15000)){
+  if(placeCache.name)sample.place=placeCache.name
+  return
+ }
+ const lookup={ll:sample.ll,started:Date.now()}
+ placeCache=lookup
+ $('placeName').textContent='กำลังค้นหาชื่อพื้นที่…'
+ try{
+  const params=new URLSearchParams({latitude:sample.ll[0],longitude:sample.ll[1],localityLanguage:'th'})
+  const response=await fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?'+params,{credentials:'omit',referrerPolicy:'no-referrer'})
+  if(!response.ok)throw Error()
+  const data=await response.json()
+  const name=[...new Set([data.locality,data.city,data.principalSubdivision].filter(Boolean))].join(' · ')
+  if(!name)throw Error()
+  if(key!==placeEpoch||lookup!==placeCache)return
+  lookup.name=name
+  if(sessionFix && distance(sessionFix.ll,sample.ll)<100)sessionFix.place=name
+  $('placeName').textContent='บริเวณ '+name
+ }catch{if(key===placeEpoch&&lookup===placeCache)$('placeName').textContent='ยังหาชื่อพื้นที่ไม่ได้ · ดูหมุดและพิกัดด้านล่าง'}
+}
+function recordLoss(d){
+ const entry={name:d.name||'iTag',time:Date.now()}
+ if(sessionFix){entry.ll=sessionFix.ll;entry.pointTime=sessionFix.t;entry.accuracy=sessionFix.a;entry.place=sessionFix.place}
+ showLoss(entry)
+ try{localStorage.setItem('cvLastLoss',JSON.stringify(entry))}catch{}
+ if(lossTone.checked&&toneContext?.state==='running'){
+  const osc=toneContext.createOscillator(),gain=toneContext.createGain()
+  gain.gain.value=.09;osc.connect(gain);gain.connect(toneContext.destination)
+  osc.start();osc.stop(toneContext.currentTime+.45)
+ }
+}
+try{showLoss(JSON.parse(localStorage.getItem('cvLastLoss')))}catch{showLoss(null)}
+$('clearLoss').onclick=()=>{try{localStorage.removeItem('cvLastLoss')}catch{}showLoss(null)}
+
+const btn=$('connect');
+function state(title,note,action,active=false){
+ $('tagPanel').classList.toggle('online',active)
+ $('tagState').textContent=title;$('note').textContent=note;
+ btn.disabled=!action;btn.textContent=action||title;
+ $('led').setAttribute('fill',active?'#55ffc8':'#adbbc4')
+}
+function logTag(message){$('last').textContent=message+' · '+time(Date.now())+' น. (ไทย)'}
+function drop(manual){
+ if(!tag)return;
+ let d=tag;if(!manual)recordLoss(d);resetRing();$('ringInfo').textContent='';tag=null;stopWalk('ขาดการเชื่อมต่อ iTag · หยุดรับตำแหน่งแล้ว');d.removeEventListener('gattserverdisconnected',lost)
+ if(manual&&d.gatt.connected)d.gatt.disconnect()
+ logTag(manual?'ตัดการเชื่อมต่อแล้ว':'เว็บตรวจพบการขาดการเชื่อมต่อ')
+ state(manual?'ยกเลิกการเชื่อมต่อแล้ว':'การเชื่อมต่อขาดหาย',manual?'พร้อมเลือกอุปกรณ์อีกครั้ง':'ตรวจสอบระยะ แบตเตอรี่ และ Bluetooth ของเครื่อง','เชื่อมต่ออีกครั้ง')
+}
+function lost(e){if(tag===e.target)drop(false)}
+async function pair(){
+ if(tag){drop(true);return}
+ state('กำลังเลือกอุปกรณ์','เลือกชื่อ iTag ของคุณจากรายการ Bluetooth')
+ let device
+ try{
+  device=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:[0x1802]})
+  state('กำลังเชื่อมต่อ',device.name||'อุปกรณ์ที่เลือก')
+  await device.gatt.connect()
+  if(!device.gatt.connected)throw Error()
+  resetPlace();sessionFix=null;tag=device;pinControls();tag.addEventListener('gattserverdisconnected',lost);setupRing(device);startWalk()
+  logTag('เชื่อมต่อสำเร็จ')
+  state('เชื่อมต่อแล้ว',(tag.name||'อุปกรณ์ที่เลือก')+' · เปิดหน้านี้ไว้เพื่อตรวจสอบสถานะ','ตัดการเชื่อมต่อ',true)
+ }catch(e){
+  if(e.name==='NotFoundError')state('ยังไม่ได้เลือกอุปกรณ์','เปิด iTag ให้อยู่ใกล้เครื่อง แล้วลองเลือกอีกครั้ง','เลือก iTag')
+  else if(e.name==='SecurityError'||e.name==='NotAllowedError')state('ไม่มีสิทธิ์ใช้ Bluetooth','ลองเปิดหน้าเว็บโดยตรงใน Chrome ผ่าน HTTPS และอนุญาต Bluetooth','ลองใหม่')
+  else state('เชื่อมต่อไม่สำเร็จ','ลองยกเลิกการเชื่อมต่อใน iSearching ก่อน แล้วเปิด iTag ให้พร้อมจับคู่','ลองใหม่')
+ }
+}
+if(!window.isSecureContext||!navigator.bluetooth?.requestDevice)state('ยังใช้ Bluetooth ไม่ได้','ลองเปิดไฟล์โดยตรงด้วย Chrome บนคอมพิวเตอร์ที่มี Bluetooth หรือเปิดเว็บผ่าน HTTPS ใน Chrome บน Android')
+else btn.onclick=pair;
+document.addEventListener('visibilitychange',()=>{if(tag&&!tag.gatt.connected)drop(false)})
+const root=document.documentElement,art=$('tagArt')
+function preference(key,fallback){try{return localStorage.getItem('cv3'+key)??fallback}catch{return fallback}}
+function setChoice(key,value,button,label,symbol){
+ root.classList.toggle(key,value)
+ button.title=label;button.setAttribute('aria-label',label);button.innerHTML=icon(symbol)
+ try{localStorage.setItem('cv3'+key,String(value))}catch{}
+}
+function theme(d){setChoice('dark',d,$('theme'),d?'ใช้ธีมสว่าง':'ใช้ธีมมืด',d?'sun':'moon')}
+function motion(s){setChoice('still',s,$('motion'),s?'เปิดภาพเคลื่อนไหว':'ลดการเคลื่อนไหว',s?'still':'move');if(s)art.style.removeProperty('--turn')}
+theme(preference('dark','true')==='true')
+motion(preference('still',String(matchMedia('(prefers-reduced-motion: reduce)').matches))==='true')
+$('theme').onclick=()=>theme(!root.classList.contains('dark'))
+$('motion').onclick=()=>motion(!root.classList.contains('still'))
+art.onpointermove=e=>{if(root.classList.contains('still'))return;let box=art.getBoundingClientRect();art.style.setProperty('--turn',((e.clientX-box.left)/box.width*80-18)+'deg')}
+art.onpointerleave=art.onpointercancel=art.onpointerup=()=>art.style.removeProperty('--turn')
+const time=t=>new Date(t).toLocaleTimeString('en-GB',{timeZone:'Asia/Bangkok'})
+function updateClock(){$('clock').textContent='เวลาไทย '+time(Date.now())}
+updateClock()
+setInterval(updateClock,1000)
+const introDialog=$('opening'),go=$('skipIntro')
+let introTimer
+function finishOpening(){
+ clearTimeout(introTimer)
+ if(introDialog.open)introDialog.close()
+}
+function playOpening(){
+ if(typeof introDialog.showModal!=='function'||introDialog.open)return
+ clearTimeout(introTimer)
+ const quiet=root.classList.contains('still')
+ go.firstChild.nodeValue=quiet?'เข้าสู่หน้าหลัก ':'ข้าม '
+ introDialog.showModal()
+ introTimer=setTimeout(finishOpening,quiet?3000:4930)
+}
+go.onclick=finishOpening
+introDialog.onclose=()=>clearTimeout(introTimer)
+$('replayIntro').onclick=$('replayFooter').onclick=playOpening
+if(!root.classList.contains('still'))playOpening()
+</script></body></html>
